@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PrepCoach — AI live interview practice</title>
+<meta name="description" content="Live AI mock interviews by voice or text for any field, in Hindi, English or Hinglish, with a scored report.">
+<meta name="theme-color" content="#1f4fe0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="in">
+ <div class="brand">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f4fe0"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#fff"/><path d="M8 15a8 8 0 0 0 16 0M16 23v3M12 26h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  <span>PrepCoach</span>
+ </div>
+ <nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-t="iv" aria-selected="true">Live interview</button>
+  <button role="tab" data-t="ask" aria-selected="false">Ask coach</button>
+  <button role="tab" data-t="quiz" aria-selected="false">Quiz</button>
+  <button role="tab" data-t="prog" aria-selected="false">Progress</button>
+ </nav>
+ <div class="tools">
+  <button id="install" class="ghost" hidden>Install</button>
+  <button id="setBtn" class="ghost" aria-label="Settings">⚙<span class="t"> Settings</span></button>
+ </div>
+</div></header>
+
+<main>
+<div id="banner" hidden></div>
+
+<!-- ================= LIVE INTERVIEW ================= -->
+<section id="v-iv">
+
+ <div id="setup">
+  <div class="hero">
+   <h1>Kisi bhi field ka live interview, apni awaaz me.</h1>
+   <p>AI interviewer sawal bolega, aapka jawab sunega, aur jawab ke hisaab se follow-up poochhega. End me score, skill radar aur improvement plan milega.</p>
+   <div class="badges"><span class="badge">Voice + Text</span><span class="badge">Hindi · English · Hinglish</span><span class="badge">Resume &amp; JD based</span><span class="badge">Free</span></div>
+  </div>
+
+  <div class="card">
+   <div class="form">
+    <div class="f full">
+     <label class="l" for="role">Role / field *</label>
+     <input id="role" list="roles" autocomplete="off" placeholder="Koi bhi field — jaise Staff Nurse, CA, UPSC, Data Analyst, Sales Manager…">
+     <datalist id="roles"><option>Software Engineer</option><option>Data Analyst</option><option>Product Manager</option><option>Digital Marketing</option><option>Sales Executive</option><option>HR Executive</option><option>Chartered Accountant</option><option>Bank PO / Clerk</option><option>UPSC Civil Services</option><option>SSC / State Govt Exam</option><option>School Teacher</option><option>Staff Nurse</option><option>Doctor (NEET PG)</option><option>Civil Engineer</option><option>Mechanical Engineer</option><option>Electrician / ITI</option><option>Lawyer</option><option>Journalist</option><option>Graphic Designer</option><option>Customer Support</option><option>Operations Manager</option><option>MBA Admission</option><option>Study Abroad Visa</option><option>Hotel Management</option></datalist>
+     <div class="chips" id="roleChips"></div>
+    </div>
+    <div class="f"><label class="l" for="company">Company / panel (optional)</label><input id="company" autocomplete="off" placeholder="Jaise: TCS, SBI, UPSC board"></div>
+    <div class="f"><label class="l" for="level">Experience level</label><select id="level"><option>Student / Fresher</option><option>1–3 years</option><option>3–7 years</option><option>7+ years (Senior)</option><option>Manager / Leadership</option></select></div>
+    <div class="f"><label class="l" for="itype">Interview type</label><select id="itype"><option>Mixed (HR + role-based)</option><option>HR / Behavioural</option><option>Technical / Domain</option><option>Case / Situational</option><option>Panel / Viva (Govt, UPSC, Bank)</option><option>Admission / Scholarship</option></select></div>
+    <div class="f"><span class="l">Interviewer style</span><div class="seg" data-k="style"><button data-v="friendly">Friendly</button><button data-v="professional">Professional</button><button data-v="tough">Tough</button></div></div>
+    <div class="f"><span class="l">Questions</span><div class="seg" data-k="count"><button data-v="5">5</button><button data-v="8">8</button><button data-v="12">12</button><button data-v="15">15</button></div></div>
+    <div class="f"><span class="l">Answer by</span><div class="seg" data-k="mode"><button data-v="voice">🎙 Voice</button><button data-v="text">⌨ Text</button></div></div>
+    <div class="f"><span class="l">Language</span><div class="seg" data-k="lang"><button data-v="Hinglish">Hinglish</button><button data-v="Hindi">हिन्दी</button><button data-v="English">English</button></div></div>
+
+    <div class="f full">
+     <details class="more">
+      <summary>Resume ya Job Description jodo (optional, par sawal zyada personal ho jaate hain)</summary>
+      <div class="form" style="margin-top:12px">
+       <div class="f full"><div class="row"><button class="sm" id="resumeBtn" type="button">📄 Resume upload (PDF / DOCX / TXT)</button><span class="small mute" id="resumeInfo"></span><input id="resumeFile" type="file" accept=".pdf,.docx,.txt,.md" hidden></div></div>
+       <div class="f"><label class="l" for="resume">Resume text</label><textarea id="resume" rows="6" placeholder="Resume yahan paste karo ya upar se upload karo"></textarea></div>
+       <div class="f"><label class="l" for="jd">Job description</label><textarea id="jd" rows="6" placeholder="Job description / exam syllabus yahan paste karo"></textarea></div>
+       <p class="small mute f full">Ye text sirf aapke chune hue AI (Puter ya Gemini) ko bheja jaata hai, aur is device par save nahi hota.</p>
+      </div>
+     </details>
+    </div>
+
+    <div class="f full" id="audioChk">
+     <span class="l">Awaaz check (voice mode ke liye)</span>
+     <div class="audiochk"><button class="sm" id="chkSpk" type="button">🔊 Speaker test</button><button class="sm" id="chkMic" type="button">🎙 Mic test</button><span class="small mute" id="chkOut"></span></div>
+    </div>
+   </div>
+   <div class="start"><button class="pri" id="ivStart">Interview shuru karo</button><span class="small mute" id="ivMsg"></span></div>
+  </div>
+ </div>
+
+ <div id="room" hidden>
+  <aside class="card stage" aria-label="Interviewer">
+   <div class="orb" id="orb" data-s="thinking"><span id="orbName">A</span></div>
+   <div class="info">
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="meta"><span id="qcount"></span><span id="timer">00:00</span></div>
+    <div class="bar"><i id="prog"></i></div>
+   </div>
+   <div class="ctrls">
+    <button class="sm" id="repeatBtn">↺ Repeat</button>
+    <button class="sm" id="hintBtn">💡 Hint</button>
+    <button class="sm" id="skipBtn">⏭ Skip</button>
+    <button class="sm" id="muteBtn">🔊 On</button>
+    <button class="sm full" id="endBtn">■ End interview</button>
+   </div>
+   <div id="hintBox" hidden></div>
+  </aside>
+
+  <div class="convo">
+   <div class="chat" id="chat" aria-live="polite"></div>
+   <div class="dock">
+    <div class="live" id="live"></div>
+    <div class="silbar"><i id="silbar"></i></div>
+    <div class="dockrow">
+     <textarea id="ans" rows="1" placeholder="Yahan type karke jawab do…" aria-label="Your answer"></textarea>
+     <button class="micbig" id="micBtn" aria-label="Microphone">🎙</button>
+     <button class="pri" id="sendBtn">Send</button>
+    </div>
+    <div class="help" id="dockHelp"></div>
+   </div>
+  </div>
+ </div>
+
+ <div id="analysing" class="analyse" hidden>
+  <h2>Aapka interview analyse ho raha hai…</h2>
+  <div class="bar"><i id="anProg"></i></div>
+  <p class="mute" id="anText"></p>
+ </div>
+
+ <div id="report" hidden></div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section id="v-ask" hidden>
+ <div class="askwrap">
+  <div class="row" style="justify-content:space-between">
+   <h2 style="font-size:28px">Ask coach</h2>
+   <label class="tg small"><input type="checkbox" id="askSpeak"> Jawab bolkar sunao</label>
+  </div>
+  <div id="msgs" class="chat" aria-live="polite">
+   <div class="empty" id="askEmpty"><h2>Kuch bhi poochho</h2><div>Interview, exam, concept ya career — jawab seedha, example ke saath, aur bolne layak format me milega.</div><div class="chips" id="askChips"></div></div>
+  </div>
+  <div class="dock">
+   <div class="live" id="askLive"></div>
+   <div class="dockrow">
+    <textarea id="q" rows="2" placeholder="Apna sawal likho ya mic dabakar bolo…" aria-label="Your question"></textarea>
+    <button class="micbig" id="askMic" aria-label="Bolkar poochho">🎙</button>
+    <button class="pri" id="send">Poochho</button>
+   </div>
+   <div class="row"><button class="sm" id="clearChat">Chat saaf karo</button><button class="sm" id="stopAsk" hidden>■ Stop</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="v-quiz" hidden>
+ <div class="askwrap">
+  <div class="card">
+   <h2 style="font-size:28px;margin-bottom:12px">Kisi bhi topic par quiz</h2>
+   <div class="form">
+    <div class="f"><label class="l" for="qzTopic">Topic</label><input id="qzTopic" placeholder="Jaise: SQL joins, Indian polity, Nursing ethics"></div>
+    <div class="f"><label class="l" for="qzLvl">Difficulty</label><select id="qzLvl"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+    <div class="f"><label class="l" for="qzN">Sawal</label><select id="qzN"><option>5</option><option selected>8</option><option>12</option></select></div>
+   </div>
+   <div class="start"><button class="pri" id="qzGo">Quiz banao</button><span class="small mute" id="qzMsg"></span></div>
+  </div>
+  <div class="card" id="qzTop" hidden><div style="font:700 30px 'Inter Tight',sans-serif" id="qzScore"></div><div class="small mute" id="qzSub"></div></div>
+  <div id="qzList" class="askwrap"></div>
+ </div>
+</section>
+
+<!-- ================= PROGRESS ================= -->
+<section id="v-prog" hidden>
+ <div class="askwrap">
+  <div class="tiles">
+   <div class="tile"><b id="pN">0</b><span>Interviews</span></div>
+   <div class="tile"><b id="pLast">–</b><span>Last score</span></div>
+   <div class="tile"><b id="pBest">–</b><span>Best score</span></div>
+   <div class="tile"><b id="pQz">–</b><span>Quiz average</span></div>
+  </div>
+  <div class="trend"><h3 id="pHead" style="margin-bottom:12px">Pehla interview do — yahan aapka graph banega</h3><div class="cols" id="pCols"></div><p class="small mute" style="margin-top:8px">Neela = interview score (/100) · Grey = quiz %</p></div>
+  <div class="card"><h3 style="margin-bottom:6px">Skills to improve</h3><div id="pWeak"><p class="small mute">Abhi data nahi hai.</p></div></div>
+  <h3>History</h3>
+  <div id="pList" class="askwrap"></div>
+  <p class="small mute" id="pNote">History is device par save hoti hai. Puter se sign in ho to Windows aur Android par sync hoti hai. Har user ki history alag rehti hai.</p>
+ </div>
+</section>
+</main>
+
+<!-- ================= SETTINGS ================= -->
+<dialog id="settings"><form method="dialog">
+ <div class="dhead"><h2 style="font-size:22px">Settings</h2><button class="sm" value="close">Done</button></div>
+ <div class="dbody">
+  <div><h3>AI engine</h3>
+   <div class="g2" style="margin-top:8px">
+    <label class="opt2"><input type="radio" name="prov" value="puter"><span><b>Puter</b><small>Koi key nahi. Free account se sign in. Sab devices par sync.</small></span></label>
+    <label class="opt2"><input type="radio" name="prov" value="gemini"><span><b>Google Gemini</b><small>Apni free API key (aistudio.google.com).</small></span></label>
+   </div>
+  </div>
+  <div class="g2" id="gemBox">
+   <div><label class="l" for="gkey">Gemini API key</label><input id="gkey" type="password" autocomplete="off" placeholder="AIza…"></div>
+   <div><label class="l" for="gmodel">Gemini model</label><input id="gmodel" placeholder="gemini-flash-latest"></div>
+  </div>
+  <div class="g2" id="putBox">
+   <div><label class="l" for="speed">Speed</label><select id="speed"><option value="fast">Fast (recommended)</option><option value="smart">Smart (Puter default model)</option><option value="custom">Custom model</option></select></div>
+   <div id="pmWrap"><label class="l" for="pmodel">Custom Puter model id</label><input id="pmodel" placeholder="Jaise: gemini-3.5-flash-lite"></div>
+   <div class="f"><span class="l">Puter account</span><div class="row"><button class="sm" id="pSign" type="button">Sign in</button><span class="small mute" id="pStat"></span></div></div>
+  </div>
+  <div class="row"><button class="sm" id="aiTest" type="button">⚡ AI speed test</button><span class="small mute" id="aiTestOut"></span></div>
+
+  <div><h3>Voice</h3></div>
+  <div class="g2">
+   <label class="tg"><input type="checkbox" id="voiceOut"> Interviewer ki awaaz on</label>
+   <label class="tg"><input type="checkbox" id="coach"> Live coaching (har jawab ke baad score &amp; tip)</label>
+   <div><label class="l" for="voiceName">Voice</label><select id="voiceName"><option value="">Auto</option></select></div>
+   <div><label class="l" for="rate">Speaking speed <span id="rateV"></span></label><input id="rate" type="range" min="0.8" max="1.3" step="0.05"></div>
+   <div><label class="l" for="micLang">Mic language</label><select id="micLang"><option value="auto">Auto (interview language)</option><option value="en">English (India)</option><option value="hi">Hindi</option></select></div>
+   <div><label class="l" for="pause">Pause before auto-submit</label><select id="pause"><option value="1800">Quick (1.8 s)</option><option value="2500">Normal (2.5 s)</option><option value="4000">Patient (4 s)</option></select></div>
+  </div>
+  <div><h3>Data</h3><div class="row" style="margin-top:8px"><button class="sm" id="expHist" type="button">History export</button><button class="sm" id="clrHist" type="button">History delete</button></div></div>
+ </div>
+</form></dialog>
+
+<div id="toast" role="status"></div>
+<script src="https://js.puter.com/v2/" async></script>
+<script src="app.js"></script>
+</body>
+</html>
