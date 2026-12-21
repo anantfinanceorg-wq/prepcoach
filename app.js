@@ -779,6 +779,31 @@ $('expHist').onclick = () => { const a = document.createElement('a'); a.href = U
 $('clrHist').onclick = e => { const b = e.target; if (b.dataset.sure) { H.d = { ts: Date.now(), list: [], del: [...new Set([...(H.d.del || []), ...H.d.list.map(r => r.id)])].slice(-200) }; H.commit(); b.textContent = 'History delete'; delete b.dataset.sure; toast('History delete ho gayi.'); } else { b.dataset.sure = 1; b.textContent = 'Pakka delete karein?'; } };
 if (synth) synth.onvoiceschanged = fillVoices;
 
+
+/* ============================== self-check ============================== */
+$('diagBtn').onclick = async () => {
+  const out = $('diagOut'); out.hidden = false; const L = [];
+  const show = () => out.textContent = L.join('\n');
+  const ok = (b, t) => L.push((b ? '✔ ' : '✘ ') + t);
+  const ua = navigator.userAgent, br = /Brave/i.test(ua) || navigator.brave ? 'Brave' : /SamsungBrowser/i.test(ua) ? 'Samsung Internet' : /Edg\//.test(ua) ? 'Edge' : /Firefox/i.test(ua) ? 'Firefox' : /Chrome\/(\d+)/.test(ua) ? 'Chrome ' + RegExp.$1 : 'Other';
+  L.push('Browser: ' + br + (navigator.userAgent.includes('Mobile') ? ' (mobile)' : '')); 
+  ok(window.isSecureContext, 'Secure page (https)');
+  ok(CSS.supports('color', 'light-dark(#000,#fff)'), 'Browser version naya hai (light-dark colours)');
+  let st = false; try { localStorage.setItem('prep_t', '1'); localStorage.removeItem('prep_t'); st = true; } catch (e) {} ok(st, 'Storage allowed (private/incognito me band ho sakta hai)');
+  ok(!!window.puter, 'Puter script load hua' + (window.puter ? '' : ' — ad-blocker/shield js.puter.com block kar raha ho sakta hai'));
+  if (window.puter) ok(puterSigned(), 'Puter sign-in' + (puterSigned() ? '' : ' — abhi sign in nahi'));
+  ok(!!SR, 'Voice input (mic typing) support' + (SR ? '' : ' — Chrome/Edge chahiye'));
+  ok(!!synth, 'Voice output support' + (synth ? ' (' + synth.getVoices().length + ' voices)' : ''));
+  L.push('AI engine: ' + (ST.prov === 'gemini' ? 'Gemini (' + (ST.gkey ? 'key hai' : 'key nahi') + ')' : 'Puter, model: ' + (puterModel() || 'default')));
+  L.push('AI test chal raha hai…'); show();
+  const t0 = performance.now();
+  try { await preAuth(); let first = 0; await AI.stream([{ role: 'user', content: 'Reply with the single word: ready' }], { onText: () => { if (!first) first = performance.now() - t0; } }); L.pop(); L.push('✔ AI jawab diya: pehla shabd ' + (first / 1000).toFixed(1) + ' s, poora ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s'); }
+  catch (e) { L.pop(); let raw = ''; try { raw = typeof e === 'string' ? e : JSON.stringify(e, Object.getOwnPropertyNames(Object(e))); } catch (x) { raw = String(e); } L.push('✘ AI error: ' + aiErr(e)); L.push('   detail: ' + raw.slice(0, 300)); }
+  show();
+};
+window.addEventListener('error', e => { if (e && e.message && !/ResizeObserver/.test(e.message)) toast('Error: ' + String(e.message).slice(0, 120)); });
+window.addEventListener('unhandledrejection', e => { const m = e && e.reason && (e.reason.message || e.reason.error || e.reason); if (m && !/abort/i.test(String(m))) console.warn('[PrepCoach] unhandled', e.reason); });
+
 /* ============================== install + start ============================== */
 let deferred = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('install').hidden = false; });
