@@ -23,7 +23,7 @@ const DEF = { lang: 'Hinglish', prov: 'puter', gkey: '', gmodel: 'gemini-flash-l
 const ST = {}; Object.keys(DEF).forEach(k => ST[k] = store.get(k, DEF[k]));
 const setCfg = (k, v) => { ST[k] = v; store.set(k, v); };
 const LR = {
-  Hinglish: 'Speak in natural Hinglish: Hindi written in Roman (English) letters mixed with common English words, the way educated Indians talk. Never use Devanagari script.',
+  Hinglish: 'Speak in natural Hinglish, the way educated Indians talk: Hindi words MUST be written in Devanagari script (e.g. "आपका experience कैसा रहा?"), while English/technical words stay in Latin letters. Never write Hindi in Roman letters, because the text-to-speech voice cannot pronounce it correctly.',
   Hindi: 'Speak in simple spoken Hindi written in Devanagari script; keep well-known technical terms in English.',
   English: 'Speak in clear, simple Indian English.'
 };
@@ -34,7 +34,7 @@ const FB = {
 };
 const langRule = () => LR[ST.lang] || LR.Hinglish;
 const fbRule = () => FB[ST.lang] || FB.Hinglish;
-const ttsLang = () => ST.lang === 'Hindi' ? 'hi-IN' : 'en-IN';
+const ttsLang = () => ST.lang === 'English' ? 'en-IN' : 'hi-IN';
 const srLang = () => ST.micLang === 'hi' ? 'hi-IN' : ST.micLang === 'en' ? 'en-IN' : (ST.lang === 'Hindi' ? 'hi-IN' : 'en-IN');
 
 /* ============================== AI layer ============================== */
@@ -289,7 +289,7 @@ $('resumeFile').onchange = async e => {
 };
 
 /* audio check */
-$('chkSpk').onclick = () => { TTS.cancel(); TTS.say(ST.lang === 'Hindi' ? 'नमस्ते, मैं आपका इंटरव्यूअर हूँ। क्या आप मुझे सुन पा रहे हैं?' : 'Hello, I will be your interviewer today. Can you hear me clearly?', { force: true }); if (!synth) $('chkOut').textContent = 'Is browser me awaaz support nahi hai.'; };
+$('chkSpk').onclick = () => { TTS.cancel(); TTS.say(ST.lang !== 'English' ? 'नमस्ते, मैं आपका interviewer हूँ। क्या आप मुझे सुन पा रहे हैं?' : 'Hello, I will be your interviewer today. Can you hear me clearly?', { force: true }); if (!synth) $('chkOut').textContent = 'Is browser me awaaz support nahi hai.'; };
 $('chkMic').onclick = () => {
   const btn = $('chkMic'), out = $('chkOut');
   if (!SR) { out.textContent = 'Is browser me mic typing nahi — Chrome/Edge use karo.'; return; }
@@ -304,7 +304,7 @@ $('chkMic').onclick = () => {
 let IV = null, RUN = 0;
 const PERSONAS = ['Aarav', 'Neha', 'Rohan', 'Priya', 'Vikram', 'Ananya', 'Kabir', 'Meera'];
 const STYLE = { friendly: 'warm, encouraging and conversational', professional: 'polite, neutral and businesslike', tough: 'demanding and skeptical: challenge claims, ask for numbers, trade-offs and proof, keep acknowledgements very short' };
-const ACKS = { Hinglish: ['Achha.', 'Theek hai.', 'Hmm, samjha.', 'Okay.'], Hindi: ['अच्छा।', 'ठीक है।', 'हम्म, समझा।'], English: ['Okay.', 'I see.', 'Right.', 'Understood.'] };
+const ACKS = { Hinglish: ['अच्छा।', 'ठीक है।', 'हम्म, समझा।', 'Okay.'], Hindi: ['अच्छा।', 'ठीक है।', 'हम्म, समझा।'], English: ['Okay.', 'I see.', 'Right.', 'Understood.'] };
 
 function sysPrompt(iv) {
   const c = iv.cfg;
@@ -793,6 +793,7 @@ $('diagBtn').onclick = async () => {
   ok(!!window.puter, 'Puter script load hua' + (window.puter ? '' : ' — ad-blocker/shield js.puter.com block kar raha ho sakta hai'));
   if (window.puter) ok(puterSigned(), 'Puter sign-in' + (puterSigned() ? '' : ' — abhi sign in nahi'));
   ok(!!SR, 'Voice input (mic typing) support' + (SR ? '' : ' — Chrome/Edge chahiye'));
+  { const hv = synth ? synth.getVoices().filter(v => /^hi/i.test(v.lang)).length : 0; ok(hv > 0, 'Hindi awaaz (hi-IN) ' + (hv ? 'mili' : 'nahi mili — phone Settings > Text-to-speech me Google Hindi voice install karo')); }
   ok(!!synth, 'Voice output support' + (synth ? ' (' + synth.getVoices().length + ' voices)' : ''));
   L.push('AI engine: ' + (ST.prov === 'gemini' ? 'Gemini (' + (ST.gkey ? 'key hai' : 'key nahi') + ')' : 'Puter, model: ' + (puterModel() || 'default')));
   L.push('AI test chal raha hai…'); show();

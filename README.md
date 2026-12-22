@@ -43,7 +43,7 @@ Settings me do option hain:
 ## Dhyan rakhne wali baatein
 - **Bolkar likhna (mic)** Chrome aur Edge me chalta hai (internet chahiye). Firefox me nahi. Wahan type karo, ya Android par Gboard 🎤 / Windows par **Win + H**.
 - **Hindi bolne par** Settings me *Mic language: Hindi* chuno. Interview language Hindi ho to ye apne aap hota hai.
-- **Hinglish awaaz:** interviewer ki awaaz aapke phone/computer ki apni voice hai. Roman Hindi ka pronunciation kabhi angrezi jaisa lag sakta hai. Settings me *Voice* badal ke dekho, ya Hindi language chuno. Android par Google ki Hindi voice install kar lo.
+- **Hinglish awaaz:** Hinglish me interviewer Hindi shabd Devanagari me likhta hai aur hindi (hi-IN) voice use hoti hai, taaki pronunciation sahi aaye. Android par Settings → Text-to-speech me Google ki Hindi voice install honi chahiye. Settings → System check batata hai ki Hindi voice mili ya nahi.
 - **Report ke score AI ka andaza hain**, koi asli hiring decision nahi. Exam ke facts book ya official source se bhi check karo.
 - **Privacy:** aapka text, resume aur JD sirf aapke chune hue AI (Puter ya Gemini) ko jata hai. History aapke device par save hoti hai, aur Puter se sign in ho to aapke Puter account me sync hoti hai. Gemini free tier me Google data ko apne products sudhaarne me use kar sakta hai.
 - **Free limit khatam** ho to thodi der ya agle din try karo, ya Settings me doosra AI engine chuno.
